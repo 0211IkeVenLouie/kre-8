@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact &amp; Request a Quote | Kre-8 Digital Solutions</title>
+  <meta name="description" content="Request a quotation from Kre-8 Digital Solutions for design, web, marketing or video projects.">
+  <meta name="theme-color" content="#111318">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="contact">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Contact</span></nav>
+        <h1>Let's build something great together</h1>
+        <p class="lead">Tell us about your project and we'll reply with a proposal covering scope, timeline and pricing.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap contact-in">
+        <div class="contact-copy">
+          <p class="kicker dark">Get in touch</p>
+          <h2>Talk to our team</h2>
+          <p>Share your goals, target audience, preferred style and any references. The more we know, the more accurate your quotation will be.</p>
+          <ul class="contact-details">
+            <li><span class="ic" data-icon="phone"></span><div><small>Phone / WhatsApp</small><a data-contact="phone" href="#"></a></div></li>
+            <li><span class="ic" data-icon="mail"></span><div><small>Email</small><a data-contact="email" href="#"></a></div></li>
+            <li><span class="ic" data-icon="chat"></span><div><small>Social media</small><a data-contact="social" href="#"></a></div></li>
+          </ul>
+          <p class="note">Contact details shown are placeholders.</p>
+        </div>
+        <form class="form" novalidate>
+          <div class="row">
+            <label>Full name<input name="name" type="text" autocomplete="name" required></label>
+            <label>Company<input name="company" type="text" autocomplete="organization"></label>
+          </div>
+          <div class="row">
+            <label>Email<input name="email" type="email" autocomplete="email" required></label>
+            <label>Mobile number<input name="phone" type="tel" autocomplete="tel"></label>
+          </div>
+          <label>Service or package<select name="service"></select></label>
+          <label>Project details<textarea name="message" rows="6" placeholder="Your goals, target audience, timeline and any references" required></textarea></label>
+          <button type="submit" class="btn btn-accent">Send request</button>
+          <p class="form-msg" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="script.js"></script>
+</body>
+</html>
