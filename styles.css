@@ -53,12 +53,13 @@ svg.icon { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-w
 .text-link:hover { color: var(--accent-dark); text-decoration: underline; }
 
 /* Top bar & header */
+#site-header { display: contents; }
 .topbar { background: #0b0c10; color: #a9adb8; font-size: 13.5px; }
 .topbar-in { display: flex; justify-content: space-between; gap: 16px; padding-top: 9px; padding-bottom: 9px; flex-wrap: wrap; }
 .topbar-contact { display: flex; gap: 22px; }
 .topbar a { color: #e8e9ec; text-decoration: none; }
 .topbar a:hover { color: #fff; text-decoration: underline; }
-.header { position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,.97); backdrop-filter: saturate(180%) blur(10px); border-bottom: 1px solid var(--line); transition: box-shadow .2s; }
+.header { position: sticky; top: 0; z-index: 30; background: #fff; border-bottom: 1px solid var(--line); transition: box-shadow .2s; }
 .header.scrolled { box-shadow: 0 4px 20px rgba(17,19,24,.06); }
 .header-in { display: flex; align-items: center; justify-content: space-between; min-height: 76px; gap: 16px; position: relative; }
 .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
@@ -148,7 +149,9 @@ section { padding: 104px 0; }
 
 /* Services page */
 .subnav { position: sticky; top: 76px; z-index: 20; background: #fff; border-bottom: 1px solid var(--line); }
-.subnav-in { display: flex; gap: 6px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; scroll-snap-type: x mandatory; }
+.subnav-in { display: flex; gap: 6px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.subnav-in::-webkit-scrollbar { display: none; }
+@media (min-width: 1100px) { .subnav-in { justify-content: center; } }
 .subnav a { flex: none; scroll-snap-align: start; text-decoration: none; font-weight: 600; font-size: 14px; color: var(--ink-2); padding: 10px 14px; border-radius: 999px; min-height: 44px; display: inline-flex; align-items: center; }
 .subnav a:hover { background: var(--soft); color: var(--ink); }
 .subnav a.active { background: var(--ink); color: #fff; }
