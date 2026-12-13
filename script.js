@@ -5,10 +5,30 @@
 const contact = {
   phone: "+00 0000 0000",
   phoneHref: "+00000000000",
+  whatsapp: "00000000000",          // number in international format, digits only
   email: "hello@kre8.example",
   social: "@kre8digital",
-  socialHref: "#"
+  socialHref: "#",
+  hours: "Mon – Sat, 9:00 AM – 6:00 PM"
 };
+
+// Free stock photos from Unsplash (unsplash.com/license). Replace with your own photos any time.
+const photos = {
+  team: "photo-1522071820081-009f0129c71c",
+  teamMeeting: "photo-1758691737124-05c5bffe46f0",
+  teamScreen: "photo-1758873268745-dd2cf0d677b5",
+  office: "photo-1737573296361-75315239293a",
+  designers: "photo-1752650735943-d0fbf1edce21",
+  swatches: "photo-1716471330463-f475b00f0506",
+  designerTablet: "photo-1572044162444-ad60f128bdea",
+  analytics: "photo-1642177977596-36c73531208d",
+  code: "photo-1637937459053-c788742455be",
+  wireframe: "photo-1581291518570-03a26006fb21",
+  brochure: "photo-1695634281463-4788ac6ddfdf",
+  video: "photo-1749410342681-3510f9edb7ad",
+  videoDark: "photo-1490810194309-344b3661ba39"
+};
+const photoUrl = (key, w = 1200) => `https://images.unsplash.com/${photos[key]}?auto=format&fit=crop&w=${w}&q=75`;
 
 const icons = {
   layout: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>',
@@ -30,16 +50,18 @@ const icons = {
   phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
   mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/>',
   chat: '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',
+  clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
   tag: '<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><path d="M7 7h.01"/>',
   refresh: '<path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>',
   folder: '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>',
   receipt: '<path d="M4 2v20l3-2 3 2 3-2 3 2 3-2 3 2V2l-3 2-3-2-3 2-3-2-3 2z"/><path d="M8 8h8M8 12h8M8 16h5"/>',
-  clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'
+  quote: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>'
 };
+const waPath = '<path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.04 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.22 4.25-9.46 9.48-9.46 2.53 0 4.91.99 6.7 2.78a9.4 9.4 0 0 1 2.77 6.69c0 5.22-4.25 9.46-9.47 9.46zm8.06-17.52A11.32 11.32 0 0 0 12.04.64C5.76.64.65 5.75.65 12.03c0 2 .52 3.96 1.52 5.69L.55 23.6l6.03-1.58a11.37 11.37 0 0 0 5.45 1.39h.01c6.28 0 11.39-5.11 11.39-11.39 0-3.04-1.18-5.9-3.33-8.05z"/>';
 
 const services = [
   {
-    id: "layout", icon: "layout",
+    id: "layout", icon: "layout", photo: "brochure",
     name: "Layout & Publication Design",
     short: "Brochures, catalogs, company profiles, menus, reports and presentations laid out clearly and ready to print.",
     intro: "Professional layout and publication design for print and digital materials. We organize text, images and visual elements to make information clear, attractive and easy to follow.",
@@ -60,7 +82,7 @@ const services = [
     ]
   },
   {
-    id: "graphic", icon: "brush",
+    id: "graphic", icon: "brush", photo: "swatches",
     name: "Graphic Design & Branding",
     short: "Logos, brand identity, packaging, social media graphics and advertising materials that make your brand memorable.",
     intro: "Creative graphic design for branding, advertising and business communication. We create consistent and memorable visuals that help brands stand out.",
@@ -84,7 +106,7 @@ const services = [
     ]
   },
   {
-    id: "webdev", icon: "code",
+    id: "webdev", icon: "code", photo: "code",
     name: "Website Development",
     short: "Business websites, online stores, booking and management systems built to work reliably and load fast.",
     intro: "Website programming and technical implementation. We build functional websites and online systems that help businesses serve customers and manage operations.",
@@ -107,7 +129,7 @@ const services = [
     ]
   },
   {
-    id: "webdesign", icon: "monitor",
+    id: "webdesign", icon: "monitor", photo: "wireframe",
     name: "Website Design & UI/UX",
     short: "Wireframes, prototypes and polished interfaces that guide visitors and work on every screen size.",
     intro: "Website visual design, structure, navigation and user experience. We focus on usability, clarity and presentation before or during development.",
@@ -130,7 +152,7 @@ const services = [
     ]
   },
   {
-    id: "marketing", icon: "chart",
+    id: "marketing", icon: "chart", photo: "analytics",
     name: "Digital Marketing & SEO",
     short: "SEO, ads management, social media and content marketing that grow visibility and bring in inquiries.",
     intro: "Digital marketing designed to improve your online visibility, attract relevant audiences, generate inquiries and support customer engagement. Strategies and deliverables are tailored to each client's goals.",
@@ -144,7 +166,7 @@ const services = [
     ]
   },
   {
-    id: "video", icon: "video",
+    id: "video", icon: "video", photo: "video",
     name: "Video Editing & Production",
     short: "Reels, promotional and corporate videos, motion graphics and AI-assisted production for every platform.",
     intro: "Video editing and post-production for social media, advertising, business presentations, events and entertainment. We combine footage, audio, graphics and effects to create clear and engaging videos.",
@@ -194,7 +216,7 @@ const steps = [
     c: "Required materials and the agreed initial payment, where applicable. Work begins once these are received." },
   { t: "Review & Optimization", d: "We share drafts, gather your feedback and make the agreed revisions or adjustments.",
     c: "Consolidated feedback within the agreed review period." },
-  { t: "Final Delivery & Reporting", d: "We deliver approved files, launch the website or activate the campaign, and provide agreed reports or handover details.",
+  { t: "Delivery & Reporting", d: "We deliver approved files, launch the website or activate the campaign, and provide agreed reports or handover details.",
     c: "Final approval of the delivered work." }
 ];
 
@@ -230,30 +252,41 @@ const deliver = [
   { icon: "video", t: "Platform-ready video", d: "Final MP4 files in the aspect ratios each platform needs." }
 ];
 
+const gallery = [
+  { photo: "designerTablet", t: "Branding & Logos", d: "Graphic Design", href: "services.html#graphic", cls: "wide tall" },
+  { photo: "brochure", t: "Brochures & Print", d: "Layout & Publication", href: "services.html#layout" },
+  { photo: "wireframe", t: "Wireframes & UI", d: "Website Design", href: "services.html#webdesign" },
+  { photo: "videoDark", t: "Reels & Videos", d: "Video Production", href: "services.html#video", cls: "wide" },
+  { photo: "code", t: "Websites & Systems", d: "Web Development", href: "services.html#webdev", cls: "wide" },
+  { photo: "analytics", t: "Campaigns & SEO", d: "Digital Marketing", href: "services.html#marketing", cls: "wide" }
+];
+
 {
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const ic = (name) => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${icons[name] || ""}</svg>`;
+  const wa = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${waPath}</svg>`;
+  const ph = (key, w, cls = "", label = "") => `<div class="photo ${cls}" style="background-image:url('${photoUrl(key, w)}')"${label ? ` role="img" aria-label="${esc(label)}"` : ""}></div>`;
   const $ = (sel) => document.querySelector(sel);
   const fill = (sel, html) => { const el = $(sel); if (el) el.innerHTML = html; return el; };
   const page = document.body.dataset.page || "home";
   const quote = (service) => `contact.html?service=${encodeURIComponent(service)}`;
+  const waLink = `https://wa.me/${contact.whatsapp}`;
+
+  // Background photos declared in HTML with data-photo
+  document.querySelectorAll("[data-photo]").forEach((el) => {
+    el.classList.add("photo");
+    el.style.backgroundImage = `url('${photoUrl(el.dataset.photo, Number(el.dataset.w) || 1600)}')`;
+  });
 
   // ---------- Shared header ----------
-  const navItems = [
-    ["home", "index.html", "Home"],
-    ["services", "services.html", "Services"],
-    ["packages", "packages.html", "Packages"],
-    ["process", "process.html", "Process"],
-    ["about", "about.html", "About"],
-    ["terms", "terms.html", "Terms"]
-  ];
+  const link = (id, href, label) => `<a href="${href}"${id === page ? ' aria-current="page"' : ""}>${label}</a>`;
   fill("#site-header", `
     <a class="skip" href="#main">Skip to content</a>
     <div class="topbar"><div class="wrap topbar-in">
-      <span>Full-service creative &amp; digital agency</span>
+      <span>${esc(contact.hours)}</span>
       <span class="topbar-contact">
-        <a href="tel:${esc(contact.phoneHref)}">${esc(contact.phone)}</a>
-        <a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a>
+        <a href="tel:${esc(contact.phoneHref)}">${ic("phone")}${esc(contact.phone)}</a>
+        <a href="mailto:${esc(contact.email)}">${ic("mail")}${esc(contact.email)}</a>
       </span>
     </div></div>
     <header class="header"><div class="wrap header-in">
@@ -262,17 +295,37 @@ const deliver = [
       </a>
       <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span><span></span></button>
       <nav id="nav" class="nav" aria-label="Main">
-        ${navItems.map(([id, href, label]) => `<a href="${href}"${id === page ? ' aria-current="page"' : ""}>${label}</a>`).join("")}
-        <a href="contact.html" class="btn btn-accent btn-sm"${page === "contact" ? ' aria-current="page"' : ""}>Request a quote</a>
+        ${link("home", "index.html", "Home")}
+        <div class="dd">
+          <button class="dd-btn${page === "services" ? " current" : ""}" aria-expanded="false" aria-controls="dd-services">Services</button>
+          <div class="dd-menu" id="dd-services">
+            ${services.map((s) => `<a href="services.html#${s.id}"><span class="ic">${ic(s.icon)}</span><span>${esc(s.name)}<small>${s.items.length} services</small></span></a>`).join("")}
+          </div>
+        </div>
+        ${link("packages", "packages.html", "Packages")}
+        ${link("process", "process.html", "Process")}
+        ${link("about", "about.html", "About Us")}
+        ${link("terms", "terms.html", "Terms")}
+        ${link("contact", "contact.html", "Contact")}
+        <a href="contact.html" class="btn btn-accent btn-sm">Get a free quote</a>
       </nav>
     </div></header>`);
 
-  // ---------- Shared CTA band ----------
+  // ---------- Shared CTA ----------
   fill("#cta", `
-    <section class="cta-band"><div class="wrap cta-in">
-      <div><h2>Let's build something great together.</h2><p>From concept to creation, we bring your business ideas to life.</p></div>
-      <a href="contact.html" class="btn btn-light">Request a quotation</a>
-    </div></section>`);
+    <section class="cta-photo">
+      ${ph("teamMeeting", 1800)}
+      <div class="wrap cta-in">
+        <div>
+          <h2>Ready to grow your business online? Let's talk.</h2>
+          <p>Tell us what you need and we'll send a clear quotation with scope, timeline and pricing.</p>
+        </div>
+        <div class="cta-btns">
+          <a href="contact.html" class="btn btn-white">Request a quote</a>
+          <a href="${waLink}" class="btn btn-ghost">${wa}WhatsApp us</a>
+        </div>
+      </div>
+    </section>`);
 
   // ---------- Shared footer ----------
   fill("#site-footer", `
@@ -280,54 +333,87 @@ const deliver = [
       <div class="wrap footer-in">
         <div class="foot-brand">
           <a class="logo" href="index.html"><span class="logo-mark">K8</span><span class="logo-text">Kre-8<small>Digital Solutions</small></span></a>
-          <p>Design, web, marketing and digital media for businesses, organizations, entrepreneurs and individuals.</p>
-          <p><a href="tel:${esc(contact.phoneHref)}">${esc(contact.phone)}</a><br><a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a></p>
+          <p>Your complete partner for design, web, marketing and digital media. We help businesses build their brand and reach more customers.</p>
+          <ul class="foot-contact">
+            <li>${ic("phone")}<a href="tel:${esc(contact.phoneHref)}">${esc(contact.phone)}</a></li>
+            <li>${ic("mail")}<a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a></li>
+            <li>${ic("clock")}<span>${esc(contact.hours)}</span></li>
+          </ul>
         </div>
-        <div><h3>Services</h3><ul>${services.map((s) => `<li><a href="services.html#${s.id}">${esc(s.name)}</a></li>`).join("")}</ul></div>
+        <div><h3>Our Services</h3><ul>${services.map((s) => `<li><a href="services.html#${s.id}">${esc(s.name)}</a></li>`).join("")}</ul></div>
         <div><h3>Packages</h3><ul>${packages.map((p) => `<li><a href="packages.html#${p.id}">${esc(p.name.replace(" Package", ""))}</a></li>`).join("")}</ul></div>
         <div><h3>Company</h3><ul>
-          <li><a href="about.html">About us</a></li>
-          <li><a href="process.html">Our process</a></li>
-          <li><a href="terms.html">Service terms</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="process.html">Our Process</a></li>
+          <li><a href="terms.html">Service Terms</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="contact.html">Request a Quote</a></li>
         </ul></div>
       </div>
-      <div class="wrap copy"><span>&copy; ${new Date().getFullYear()} Kre-8 Digital Solutions. All rights reserved.</span><a href="#main">Back to top ↑</a></div>
-    </footer>`);
+      <div class="wrap copy"><span>&copy; ${new Date().getFullYear()} Kre-8 Digital Solutions. All rights reserved.</span><span>Photos: Unsplash</span></div>
+    </footer>
+    <a class="wa-float" href="${waLink}" aria-label="Chat with us on WhatsApp">${`<svg viewBox="0 0 24 24" aria-hidden="true">${waPath}</svg>`}</a>`);
 
   // ---------- Reusable blocks ----------
   const pkgCard = (p) => `
     <article class="pkg${p.featured ? " featured" : ""}" id="${p.id}">
-      ${p.featured ? '<span class="tag">Most popular start</span>' : ""}
+      ${p.featured ? '<span class="tag">Most popular</span>' : ""}
       <h3>${esc(p.name)}</h3>
       <p class="for">${esc(p.for)}</p>
       <ul>${p.items.map((x) => `<li>${ic("check")}<span>${esc(x)}</span></li>`).join("")}</ul>
-      <a href="${quote(p.name)}" class="btn ${p.featured ? "btn-accent" : "btn-outline"}">Get a quote</a>
+      <a href="${quote(p.name)}" class="btn ${p.featured ? "btn-accent" : "btn-line"}">Get a quote</a>
     </article>`;
+  const features = why.map((w) => `<div class="feature"><div class="ic">${ic(w.icon)}</div><div><h3>${esc(w.t)}</h3><p>${esc(w.d)}</p></div></div>`).join("");
 
   // Home
   fill("#home-services", services.map((s) => `
-    <a class="ov-card" href="services.html#${s.id}">
-      <div class="ov-icon">${ic(s.icon)}</div>
-      <h3>${esc(s.name)}</h3>
-      <p>${esc(s.short)}</p>
-      <span class="more">${s.items.length} services →</span>
+    <article class="svc-card">
+      ${ph(s.photo, 800, "", s.name)}
+      <div class="body">
+        <h3>${esc(s.name)}</h3>
+        <p>${esc(s.short)}</p>
+        <a class="more" href="services.html#${s.id}">Discover more</a>
+      </div>
+    </article>`).join(""));
+  document.querySelectorAll(".svc-card .photo").forEach((p, i) => { p.insertAdjacentHTML("beforeend", `<span class="ic">${ic(services[i].icon)}</span>`); });
+  fill("#home-gallery", gallery.map((g) => `
+    <a class="g-item ${g.cls || ""}" href="${g.href}">
+      ${ph(g.photo, 900)}
+      <span>${esc(g.t)}<small>${esc(g.d)}</small></span>
     </a>`).join(""));
   fill("#home-packages", packages.slice(0, 3).map(pkgCard).join(""));
   fill("#home-steps", steps.map((s) => `<li><strong>${esc(s.t)}</strong><span>${esc(s.d)}</span></li>`).join(""));
-  fill(".why-list", why.map((w) => `<li><div class="ov-icon">${ic(w.icon)}</div><h3>${esc(w.t)}</h3><p>${esc(w.d)}</p></li>`).join(""));
-  fill(".ind-grid", industries.map((x) => `<li><div class="ov-icon">${ic(x.icon)}</div><strong>${esc(x.t)}</strong><span>${esc(x.d)}</span></li>`).join(""));
+  document.querySelectorAll(".features").forEach((el) => { el.innerHTML = features; });
+  fill(".ind-grid", industries.map((x) => `<li><div class="ic">${ic(x.icon)}</div><strong>${esc(x.t)}</strong><span>${esc(x.d)}</span></li>`).join(""));
+  fill(".contact-opts", `
+    <a class="opt" href="contact.html"><div class="ic">${ic("chat")}</div><h3>Leave a message</h3><p>Send us your questions and we'll get back to you.</p><span class="more">Contact us</span></a>
+    <a class="opt" href="contact.html"><div class="ic">${ic("quote")}</div><h3>Request a free quote</h3><p>Tell us about your project and get a clear quotation.</p><span class="more">Get a quote</span></a>
+    <a class="opt wa" href="${waLink}"><div class="ic">${wa}</div><h3>Chat on WhatsApp</h3><p>Talk to our team directly for quick answers.</p><span class="more">Message us</span></a>`);
+
+  // Rotating word in hero
+  const rot = $(".rotator");
+  if (rot && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const words = ["Branding", "Websites", "Digital Marketing", "Video Production", "Graphic Design"];
+    let i = 0;
+    setInterval(() => {
+      rot.classList.add("out");
+      setTimeout(() => { i = (i + 1) % words.length; rot.textContent = words[i]; rot.classList.remove("out"); }, 350);
+    }, 2600);
+  }
 
   // Services page
   const svcList = fill("#svc-list", services.map((s) => `
     <section class="svc" id="${s.id}">
-      <div class="wrap svc-in">
-        <div class="svc-intro">
-          <div class="ov-icon">${ic(s.icon)}</div>
-          <h2>${esc(s.name)}</h2>
-          <p>${esc(s.intro)}</p>
-          <div class="deliverables"><strong>What you receive</strong>${esc(s.deliverables)}</div>
-          <a href="${quote(s.name)}" class="btn btn-accent">Get a quote</a>
+      <div class="wrap">
+        <div class="svc-top">
+          ${ph(s.photo, 1000, "", s.name)}
+          <div>
+            <span class="eyebrow">${s.items.length} services</span>
+            <h2>${esc(s.name)}</h2>
+            <p>${esc(s.intro)}</p>
+            <div class="deliverables"><strong>What you receive</strong>${esc(s.deliverables)}</div>
+            <a href="${quote(s.name)}" class="btn btn-accent">Get a quote</a>
+          </div>
         </div>
         <ul class="items">${s.items.map(([n, d]) => `<li>${ic("check")}<div><strong>${esc(n)}</strong><span>${esc(d)}</span></div></li>`).join("")}</ul>
       </div>
@@ -351,25 +437,25 @@ const deliver = [
 
   // Process page
   fill(".timeline", steps.map((s) => `
-    <li><div>
+    <li><div class="card">
       <h3>${esc(s.t)}</h3>
       <p>${esc(s.d)}</p>
       <p class="client"><b>What we need from you:</b> ${esc(s.c)}</p>
     </div></li>`).join(""));
 
   // About page
-  fill(".deliver", deliver.map((x) => `<li><div class="ov-icon">${ic(x.icon)}</div><strong>${esc(x.t)}</strong><span>${esc(x.d)}</span></li>`).join(""));
+  fill(".deliver", deliver.map((x) => `<li><div class="ic">${ic(x.icon)}</div><strong>${esc(x.t)}</strong><span>${esc(x.d)}</span></li>`).join(""));
 
   // Terms page
-  fill(".terms-grid", terms.map((x) => `<article class="term"><div class="ov-icon">${ic(x.icon)}</div><h2>${esc(x.t)}</h2><p>${esc(x.d)}</p></article>`).join(""));
+  fill(".terms-grid", terms.map((x) => `<article class="term"><div class="ic">${ic(x.icon)}</div><div><h2>${esc(x.t)}</h2><p>${esc(x.d)}</p></div></article>`).join(""));
 
   // Contact page
   document.querySelectorAll("[data-contact]").forEach((el) => {
     const k = el.dataset.contact;
-    el.textContent = contact[k];
-    el.href = k === "phone" ? "tel:" + contact.phoneHref : k === "email" ? "mailto:" + contact.email : contact.socialHref;
+    el.textContent = k === "whatsapp" ? contact.phone : contact[k];
+    if (el.tagName === "A") el.href = k === "phone" ? "tel:" + contact.phoneHref : k === "email" ? "mailto:" + contact.email : k === "whatsapp" ? waLink : contact.socialHref;
   });
-  document.querySelectorAll("[data-icon]").forEach((el) => { el.innerHTML = ic(el.dataset.icon); });
+  document.querySelectorAll("[data-icon]").forEach((el) => { el.innerHTML = el.dataset.icon === "whatsapp" ? wa : ic(el.dataset.icon); });
   const select = $('select[name="service"]');
   if (select) {
     select.innerHTML = '<option value="">Choose a service or package</option>' +
@@ -411,10 +497,17 @@ const deliver = [
       menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     });
   }
+  const dd = $(".dd");
+  if (dd) {
+    const btn = dd.querySelector(".dd-btn");
+    btn.addEventListener("click", () => { const o = dd.classList.toggle("open"); btn.setAttribute("aria-expanded", o); });
+    document.addEventListener("click", (e) => { if (!dd.contains(e.target)) { dd.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); } });
+    dd.addEventListener("keydown", (e) => { if (e.key === "Escape") { dd.classList.remove("open"); btn.focus(); } });
+  }
 
   // ---------- Reveal on scroll ----------
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const targets = document.querySelectorAll(".ov-card, .pkg, .steps li, .why-list li, .ind-grid li, .term, .deliver li, .timeline li");
+    const targets = document.querySelectorAll(".svc-card, .g-item, .pkg, .steps li, .feature, .ind-grid li, .term, .deliver li, .timeline li, .opt, .items li");
     const rv = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); rv.unobserve(e.target); } });
     }, { rootMargin: "0px 0px -40px 0px" });
